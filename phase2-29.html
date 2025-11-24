@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GFG Recruitment - Stage 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background grid */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        .container {
+            border: 2px solid #00ff41;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            margin: 20px;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 65, 0.3),
+                inset 0 0 20px rgba(0, 255, 65, 0.05);
+            position: relative;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 15px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Corner decorations */
+        .container::before,
+        .container::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00ff41;
+        }
+
+        .container::before {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .container::after {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
+        }
+
+        h3 {
+            color: #00ff41;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 480px) {
+            h3 {
+                font-size: 1.1em;
+                letter-spacing: 1px;
+            }
+        }
+
+        .status-bar {
+            background: #1a1a1a;
+            padding: 8px;
+            margin-bottom: 20px;
+            border-left: 3px solid #00ff41;
+            font-size: 0.85em;
+            color: #00ff41;
+            word-break: break-word;
+        }
+
+        @media (max-width: 480px) {
+            .status-bar {
+                font-size: 0.75em;
+                padding: 6px;
+            }
+        }
+
+        ul {
+            list-style: none;
+            margin: 20px 0;
+            padding-left: 0;
+        }
+
+        li {
+            margin: 12px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 480px) {
+            li {
+                font-size: 0.85em;
+                margin: 10px 0;
+            }
+        }
+
+        li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #00ff41;
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 480px) {
+            .input-group {
+                gap: 10px;
+            }
+        }
+
+        .input-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-label {
+            color: #00ff41;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+        }
+
+        input {
+            background: #1a1a1a;
+            border: 2px solid #00ff41;
+            color: white;
+            padding: 10px;
+            width: 70px;
+            text-align: center;
+            font-size: 1.2em;
+            font-family: 'Courier New', Courier, monospace;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 480px) {
+            input {
+                width: 60px;
+                padding: 8px;
+                font-size: 1em;
+            }
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+            transform: scale(1.05);
+        }
+
+        input::-webkit-inner-spin-button,
+        input::-webkit-outer-spin-button {
+            opacity: 1;
+        }
+
+        button {
+            margin-top: 20px;
+            background: #00ff41;
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-family: 'Courier New', Courier, monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        @media (max-width: 480px) {
+            button {
+                font-size: 0.9em;
+                padding: 10px 20px;
+                letter-spacing: 1px;
+            }
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            background: #00cc33;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            word-break: break-word;
+        }
+
+        @media (max-width: 480px) {
+            #result {
+                font-size: 0.9em;
+                padding: 12px;
+                min-height: 45px;
+            }
+        }
+
+        .success {
+            background: rgba(0, 255, 65, 0.1);
+            border: 2px solid #00ff41;
+            color: #00ff41;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .error {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff0033;
+            color: #ff0033;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .attempts {
+            text-align: right;
+            font-size: 0.85em;
+            margin-top: 15px;
+            color: #888;
+        }
+
+        /* Scanline effect */
+        .scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(0, 255, 65, 0.3);
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="scanline"></div>
+        <h3>⬢ GFG RECRUITMENT - STAGE 2</h3>
+        
+        <div class="status-bar">
+            STATUS: LOCKED | SECURITY LEVEL: MAXIMUM
+        </div>
+
+        <p>Enter three numbers (A, B, C) that satisfy these rules:</p>
+        
+        <ul>
+            <li>A + B must equal 10.</li>
+            <li>B must be larger than A.</li>
+            <li>C must be A multiplied by B.</li>
+        </ul>
+
+        <div class="input-group">
+            <div class="input-wrapper">
+                <span class="input-label">A:</span>
+                <input type="number" id="numA" placeholder="?">
+            </div>
+            <div class="input-wrapper">
+                <span class="input-label">B:</span>
+                <input type="number" id="numB" placeholder="?">
+            </div>
+            <div class="input-wrapper">
+                <span class="input-label">C:</span>
+                <input type="number" id="numC" placeholder="?">
+            </div>
+        </div>
+
+        <button onclick="checkLogic()">⬢ UNLOCK SYSTEM</button>
+        
+        <div id="result"></div>
+        
+        <div class="attempts">Attempts: <span id="attemptCount">0</span></div>
+    </div>
+
+    <script>
+        let attempts = 0;
+
+        // Allow Enter key to submit
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkLogic();
+            }
+        });
+
+        function checkLogic() {
+            // Get values
+            let a = parseInt(document.getElementById('numA').value);
+            let b = parseInt(document.getElementById('numB').value);
+            let c = parseInt(document.getElementById('numC').value);
+            let output = document.getElementById('result');
+
+            // Increment attempts
+            attempts++;
+            document.getElementById('attemptCount').innerText = attempts;
+
+            // Check for empty inputs
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                output.innerText = "⚠ ERROR: All fields required";
+                output.className = 'error';
+                return;
+            }
+
+            // The Logic Check
+            if (a + b === 10 && b > a && c === a * b) {
+                output.innerText = "✓ ACCESS GRANTED | Welcome to GFG Stage 3!";
+                output.className = 'success';
+                
+                // Update status bar
+                document.querySelector('.status-bar').innerHTML = 
+                    'STATUS: <span style="color: #00ff41;">UNLOCKED</span> | CANDIDATE VERIFIED';
+                
+                // Add success sound effect (visual feedback)
+                document.querySelector('.container').style.animation = 'none';
+                setTimeout(() => {
+                    document.querySelector('.container').style.animation = '';
+                }, 10);
+                
+            } else {
+                // Specific error messages
+                let errorMsg = "✗ ACCESS DENIED | ";
+                if (a + b !== 10) {
+                    errorMsg += "Rule 1 violated: A + B ≠ 10";
+                } else if (b <= a) {
+                    errorMsg += "Rule 2 violated: B ≯ A";
+                } else if (c !== a * b) {
+                    errorMsg += "Rule 3 violated: C ≠ A × B";
+                } else {
+                    errorMsg += "Logic error detected";
+                }
+                
+                output.innerText = errorMsg;
+                output.className = 'error';
+            }
+        }
+    </script>
+</body>
+</html>
