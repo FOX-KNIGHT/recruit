@@ -11,6 +11,7 @@
         #matrix-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.05; z-index: 0; }
         #terminal-container { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; padding: 20px; max-width: 1400px; margin: 0 auto; }
         #header { border: 2px solid #0f0; padding: 10px; margin-bottom: 15px; text-align: center; background: rgba(0, 255, 0, 0.03); box-shadow: 0 0 20px rgba(0, 255, 0, 0.3); animation: glow 2s infinite alternate; }
+        @keyframes glow { from { box-shadow: 0 0 20px rgba(0, 255, 0, 0.3); } to { box-shadow: 0 0 30px rgba(0, 255, 0, 0.6); } }
         #output { flex-grow: 1; overflow-y: auto; white-space: pre-wrap; margin-bottom: 15px; line-height: 1.5; font-size: 16px; }
         .line { margin-bottom: 4px; animation: fadeIn 0.3s ease-in; }
         @keyframes fadeIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
@@ -18,13 +19,12 @@
         .system { color: #00ffff; }
         .warning { color: #ffaa00; }
         .success { color: #00ff00; font-weight: bold; }
+        .hint { color: #ff69b4; font-style: italic; }
         .input-line { display: none; align-items: center; border-top: 2px solid #0f0; padding-top: 10px; }
         .prompt { color: #ff00ff; margin-right: 10px; font-weight: bold; }
         input { background: transparent; border: none; color: #0f0; font-family: inherit; font-size: 16px; flex-grow: 1; outline: none; }
         .cursor { display: inline-block; width: 10px; height: 20px; background-color: #0f0; animation: blink 0.8s step-end infinite; }
         @keyframes blink { 50% { opacity: 0; } }
-        .batch-option { color: #fff; cursor: pointer; border: 1px solid #0f0; padding: 10px; margin: 10px 0; display: inline-block; width: 100%; max-width: 400px; transition: all 0.3s; }
-        .batch-option:hover { background: #0f0; color: #000; }
     </style>
 </head>
 <body>
@@ -66,6 +66,8 @@
         
         let isPasswordMode = false;
         let isSelectionMode = false;
+        let failedAttempts = 0;
+        let hintLevel = 0;
         const PASSWORD = "gfg2025";
 
         const bootText = [
@@ -105,8 +107,15 @@
         function processCommand(cmd) {
             print(`candidate@gfg-recruit:~$ ${cmd}`, "system");
             const lowerCmd = cmd.toLowerCase();
+            
             if (lowerCmd === 'help') {
-                print("Available commands: help, ls, unlock, clear", "system");
+                print("Available commands:", "system");
+                print("  help     - Display available commands");
+                print("  ls       - List directory contents");
+                print("  cat      - Read file contents (e.g., cat hint.txt)");
+                print("  unlock   - Attempt system access");
+                print("  hint     - Request access code hint");
+                print("  clear    - Clear terminal screen");
             } else if (lowerCmd === 'unlock') {
                 isPasswordMode = true;
                 promptText.textContent = "ACCESS CODE:";
@@ -114,11 +123,60 @@
                 cmdInput.type = "password";
                 print("[AUTH] Enter Access Code:", "warning");
             } else if (lowerCmd === 'ls') {
-                 print("batch_2028_portal  batch_2029_portal  hint.txt");
+                print("batch_2028_portal  batch_2029_portal  hint.txt  README.md", "system");
+            } else if (lowerCmd.startsWith('cat ')) {
+                const file = lowerCmd.substring(4).trim();
+                handleCat(file);
+            } else if (lowerCmd === 'hint') {
+                provideHint();
             } else if (lowerCmd === 'clear') {
                 output.innerHTML = "";
+            } else if (lowerCmd === 'whoami') {
+                print("candidate", "system");
+            } else if (lowerCmd === 'date') {
+                print(new Date().toString(), "system");
             } else {
                 print(`Command not found: ${cmd}`, "error");
+                print("Type 'help' for available commands.", "system");
+            }
+        }
+
+        function handleCat(file) {
+            if (file === 'hint.txt') {
+                print("=== hint.txt ===", "system");
+                print("The password when accessing UNLOCK is:", "hint");
+                print("The access code follows a simple pattern:", "hint");
+                print("Organization abbreviation + Current year", "hint");
+                print("Format: [letters][numbers]", "hint");
+                print("All lowercase, no spaces or special characters.", "hint");
+            } else if (file === 'readme.md' || file === 'readme') {
+                print("=== README.md ===", "system");
+                print("GeeksforGeeks Recruitment Portal", "success");
+                print("Welcome, candidate!", "normal");
+                print("This portal is designed to test your problem-solving abilities.", "normal");
+                print("Remember: The best engineers know when to ask for hints.", "hint");
+            } else {
+                print(`cat: ${file}: No such file or directory`, "error");
+            }
+        }
+
+        function provideHint() {
+            hintLevel++;
+            print("=== HINT SYSTEM ===", "warning");
+            
+            if (hintLevel === 1) {
+                print("Hint 1: The password relates to this organization and time.", "hint");
+                print("Think about what 'GFG' stands for and what year we're in.", "hint");
+            } else if (hintLevel === 2) {
+                print("Hint 2: Format pattern - [organization][year]", "hint");
+                print("Example structure: xyz2025 (but not the actual password!)", "hint");
+            } else if (hintLevel === 3) {
+                print("Hint 3: GFG = GeeksforGeeks (use the acronym)", "hint");
+                print("Current year: 2025", "hint");
+                print("All lowercase, combined together.", "hint");
+            } else {
+                print("Final Hint: g_f_g_2_0_2_5 (remove the underscores)", "hint");
+                print("Use the 'unlock' command to try.", "warning");
             }
         }
 
@@ -130,10 +188,20 @@
 
             if (pass === PASSWORD) {
                 print("ACCESS GRANTED.", "success");
+                print("Welcome to the system, candidate.", "success");
+                failedAttempts = 0;
                 initiateSelection();
             } else {
+                failedAttempts++;
                 print("ACCESS DENIED. Incorrect Code.", "error");
-                print("Hint: /--gfg20XX--/", "system");
+                
+                if (failedAttempts === 1) {
+                    print("Hint: Check hint.txt for clues (use: cat hint.txt)", "hint");
+                } else if (failedAttempts === 2) {
+                    print("Hint: Try the 'hint' command for progressive help.", "hint");
+                } else if (failedAttempts >= 3) {
+                    print("Struggling? Use 'hint' command multiple times for more clues.", "hint");
+                }
             }
         }
 
