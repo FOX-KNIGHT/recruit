@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GFG Recruitment - Stage 2</title>
+    <title>GFG Phase 2 - Batch 2029</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
         * {
             margin: 0;
             padding: 0;
@@ -12,268 +14,244 @@
         }
 
         body {
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
-            color: #fff;
-            font-family: 'Courier New', Courier, monospace;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            background: #000000;
+            color: #00ff41;
+            font-family: 'Share Tech Mono', 'Courier New', monospace;
             min-height: 100vh;
-            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
             position: relative;
         }
 
-        /* Animated background grid */
+        /* Scanline effect */
         body::before {
-            content: '';
-            position: absolute;
+            content: "";
+            position: fixed;
             top: 0;
             left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: 
-                linear-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 65, 0.1) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: gridMove 20s linear infinite;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 65, 0.03) 0px,
+                transparent 1px,
+                transparent 2px,
+                rgba(0, 255, 65, 0.03) 3px
+            );
             pointer-events: none;
+            z-index: 1;
+            animation: scanline 8s linear infinite;
         }
 
-        @keyframes gridMove {
+        @keyframes scanline {
             0% { transform: translateY(0); }
             100% { transform: translateY(50px); }
         }
 
         .container {
-            border: 2px solid #00ff41;
-            padding: 40px;
-            max-width: 500px;
-            width: 90%;
-            margin: 20px;
-            background: rgba(10, 10, 10, 0.85);
-            backdrop-filter: blur(10px);
-            box-shadow: 
-                0 0 30px rgba(0, 255, 65, 0.3),
-                inset 0 0 20px rgba(0, 255, 65, 0.05);
+            max-width: 650px;
+            width: 100%;
             position: relative;
-            animation: fadeIn 0.6s ease-out;
+            z-index: 2;
         }
 
-        @media (max-width: 768px) {
-            .container {
-                padding: 30px 20px;
-                width: 95%;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 25px 15px;
-            }
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Corner decorations */
-        .container::before,
-        .container::after {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
+        .phase-label {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(0, 255, 65, 0.05);
             border: 2px solid #00ff41;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
         }
 
-        .container::before {
-            top: -2px;
-            left: -2px;
-            border-right: none;
-            border-bottom: none;
-        }
-
-        .container::after {
-            bottom: -2px;
-            right: -2px;
-            border-left: none;
-            border-top: none;
-        }
-
-        h3 {
+        .phase-label h3 {
+            font-size: 1.2em;
             color: #00ff41;
-            font-size: 1.4em;
-            margin-bottom: 20px;
-            text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.6);
             letter-spacing: 2px;
         }
 
-        @media (max-width: 480px) {
-            h3 {
-                font-size: 1.1em;
-                letter-spacing: 1px;
-            }
-        }
-
-        .status-bar {
-            background: #1a1a1a;
-            padding: 8px;
-            margin-bottom: 20px;
-            border-left: 3px solid #00ff41;
-            font-size: 0.85em;
+        .phase-label p {
+            font-size: 0.9em;
             color: #00ff41;
-            word-break: break-word;
+            margin: 3px 0;
+            opacity: 0.8;
         }
 
-        @media (max-width: 480px) {
-            .status-bar {
-                font-size: 0.75em;
-                padding: 6px;
-            }
+        .terminal-window {
+            background: rgba(10, 10, 10, 0.95);
+            border: 2px solid #00ff41;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(0, 255, 65, 0.3);
+            overflow: hidden;
         }
 
-        ul {
-            list-style: none;
-            margin: 20px 0;
-            padding-left: 0;
-        }
-
-        li {
-            margin: 12px 0;
-            padding-left: 25px;
-            position: relative;
-            line-height: 1.5;
-            font-size: 0.95em;
-        }
-
-        @media (max-width: 480px) {
-            li {
-                font-size: 0.85em;
-                margin: 10px 0;
-            }
-        }
-
-        li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: #00ff41;
-        }
-
-        .input-group {
+        .terminal-header {
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            padding: 12px 20px;
+            border-bottom: 1px solid #00ff41;
             display: flex;
-            justify-content: space-around;
-            margin: 25px 0;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        @media (max-width: 480px) {
-            .input-group {
-                gap: 10px;
-            }
-        }
-
-        .input-wrapper {
-            display: flex;
-            flex-direction: column;
             align-items: center;
             gap: 8px;
         }
 
-        .input-label {
-            color: #00ff41;
-            font-weight: bold;
-            font-size: 1.1em;
-            text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff5f56;
+            box-shadow: 0 0 5px rgba(255, 95, 86, 0.5);
         }
 
-        input {
-            background: #1a1a1a;
-            border: 2px solid #00ff41;
-            color: white;
-            padding: 10px;
-            width: 70px;
+        .terminal-dot:nth-child(2) {
+            background: #ffbd2e;
+            box-shadow: 0 0 5px rgba(255, 189, 46, 0.5);
+        }
+
+        .terminal-dot:nth-child(3) {
+            background: #27c93f;
+            box-shadow: 0 0 5px rgba(39, 201, 63, 0.5);
+        }
+
+        .terminal-title {
+            flex: 1;
             text-align: center;
-            font-size: 1.2em;
-            font-family: 'Courier New', Courier, monospace;
-            transition: all 0.3s ease;
+            color: #00ff41;
+            font-size: 0.9em;
+            letter-spacing: 1px;
         }
 
-        @media (max-width: 480px) {
-            input {
-                width: 60px;
-                padding: 8px;
-                font-size: 1em;
-            }
+        .terminal-body {
+            padding: 30px;
         }
 
-        input:focus {
+        h1 {
+            text-align: center;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            color: #00ff41;
+            text-shadow: 0 0 20px rgba(0, 255, 65, 0.8);
+            letter-spacing: 3px;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #00ff41, transparent);
+            margin: 25px 0;
+        }
+
+        .challenge-section {
+            margin: 20px 0;
+        }
+
+        .challenge-section h3 {
+            color: #00ff41;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .challenge-section h3::before {
+            content: ">";
+            color: #00ff41;
+        }
+
+        .rules-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .rules-list li {
+            padding: 12px 20px;
+            margin: 10px 0;
+            background: rgba(0, 255, 65, 0.05);
+            border-left: 3px solid #00ff41;
+            color: #aaa;
+            font-size: 0.95em;
+            transition: all 0.3s;
+        }
+
+        .rules-list li:hover {
+            background: rgba(0, 255, 65, 0.1);
+            border-left-width: 5px;
+        }
+
+        .rules-list li strong {
+            color: #00ff41;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .input-wrapper {
+            text-align: center;
+        }
+
+        .input-wrapper label {
+            display: block;
+            color: #00ff41;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #00ff41;
+            border-radius: 5px;
+            color: #00ff41;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.3em;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        input[type="number"]:focus {
             outline: none;
-            box-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
-            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+            border-color: #00ffff;
+            background: rgba(0, 0, 0, 0.9);
         }
 
-        input::-webkit-inner-spin-button,
-        input::-webkit-outer-spin-button {
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
             opacity: 1;
         }
 
         button {
-            margin-top: 20px;
-            background: #00ff41;
-            border: none;
-            padding: 12px 30px;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #00ff41 0%, #00cc33 100%);
+            border: 2px solid #00ff41;
+            border-radius: 5px;
+            color: #000;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1em;
             font-weight: bold;
             cursor: pointer;
-            font-size: 1.1em;
-            font-family: 'Courier New', Courier, monospace;
+            transition: all 0.3s;
             text-transform: uppercase;
             letter-spacing: 2px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            width: 100%;
-        }
-
-        @media (max-width: 480px) {
-            button {
-                font-size: 0.9em;
-                padding: 10px 20px;
-                letter-spacing: 1px;
-            }
-        }
-
-        button::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        button:hover::before {
-            width: 300px;
-            height: 300px;
+            margin-top: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
         }
 
         button:hover {
-            background: #00cc33;
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
             transform: translateY(-2px);
+            box-shadow: 0 5px 30px rgba(0, 255, 65, 0.6);
         }
 
         button:active {
@@ -281,182 +259,220 @@
         }
 
         #result {
-            margin-top: 20px;
-            padding: 15px;
+            margin-top: 25px;
             text-align: center;
+            min-height: 50px;
+            padding: 15px;
+            border-radius: 5px;
             font-weight: bold;
             font-size: 1.1em;
-            min-height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 3px;
-            transition: all 0.3s ease;
-            word-break: break-word;
+            letter-spacing: 1px;
+            transition: all 0.3s;
         }
 
-        @media (max-width: 480px) {
-            #result {
-                font-size: 0.9em;
-                padding: 12px;
-                min-height: 45px;
-            }
-        }
-
-        .success {
+        #result.success {
             background: rgba(0, 255, 65, 0.1);
             border: 2px solid #00ff41;
             color: #00ff41;
-            animation: pulse 1.5s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.6);
         }
 
-        .error {
-            background: rgba(255, 0, 0, 0.1);
-            border: 2px solid #ff0033;
-            color: #ff0033;
-            animation: shake 0.5s ease-in-out;
+        #result.error {
+            background: rgba(255, 51, 51, 0.1);
+            border: 2px solid #ff3333;
+            color: #ff3333;
+            text-shadow: 0 0 10px rgba(255, 51, 51, 0.6);
+        }
+
+        #nextBtn {
+            display: none;
+            background: linear-gradient(135deg, #fff 0%, #ddd 100%);
+            color: #000;
+            border: 2px solid #00ff41;
+            margin-top: 20px;
+            animation: pulse 2s infinite;
         }
 
         @keyframes pulse {
-            0%, 100% {
-                box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 65, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(0, 255, 65, 0.8); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
             }
-            50% {
-                box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+
+            .terminal-body {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.4em;
+            }
+
+            .phase-label h3 {
+                font-size: 1em;
+            }
+
+            .input-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+
+            input[type="number"] {
+                padding: 12px;
+                font-size: 1.1em;
+            }
+
+            button {
+                padding: 15px;
+                font-size: 1em;
             }
         }
 
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            75% { transform: translateX(5px); }
-        }
+        @media (max-width: 480px) {
+            .terminal-body {
+                padding: 15px;
+            }
 
-        .attempts {
-            text-align: right;
-            font-size: 0.85em;
-            margin-top: 15px;
-            color: #888;
-        }
+            h1 {
+                font-size: 1.2em;
+                letter-spacing: 1px;
+            }
 
-        /* Scanline effect */
-        .scanline {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: rgba(0, 255, 65, 0.3);
-            animation: scan 4s linear infinite;
-            pointer-events: none;
-        }
+            .phase-label h3 {
+                font-size: 0.9em;
+            }
 
-        @keyframes scan {
-            0% { top: 0; }
-            100% { top: 100%; }
+            .phase-label p {
+                font-size: 0.8em;
+            }
+
+            .input-grid {
+                gap: 10px;
+            }
+
+            .input-wrapper label {
+                font-size: 1em;
+                margin-bottom: 8px;
+            }
+
+            input[type="number"] {
+                padding: 10px;
+                font-size: 1em;
+            }
+
+            button {
+                font-size: 0.9em;
+                letter-spacing: 1px;
+            }
+
+            .rules-list li {
+                padding: 10px 15px;
+                font-size: 0.85em;
+            }
         }
     </style>
 </head>
 <body>
-
     <div class="container">
-        <div class="scanline"></div>
-        <h3>⬢ GFG RECRUITMENT - STAGE 2</h3>
-        
-        <div class="status-bar">
-            STATUS: LOCKED | SECURITY LEVEL: MAXIMUM
+        <div class="phase-label">
+            <h3>⬢ GeeksforGeeks Recruitment 2025</h3>
+            <p>Phase 2: Logic Gate Challenge</p>
+            <p>Batch 2029 Track</p>
         </div>
 
-        <p>Enter three numbers (A, B, C) that satisfy these rules:</p>
-        
-        <ul>
-            <li>A + B must equal 10.</li>
-            <li>B must be larger than A.</li>
-            <li>C must be A multiplied by B.</li>
-        </ul>
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-dot"></div>
+                <div class="terminal-dot"></div>
+                <div class="terminal-dot"></div>
+                <div class="terminal-title">logic_solver.exe</div>
+            </div>
 
-        <div class="input-group">
-            <div class="input-wrapper">
-                <span class="input-label">A:</span>
-                <input type="number" id="numA" placeholder="?">
-            </div>
-            <div class="input-wrapper">
-                <span class="input-label">B:</span>
-                <input type="number" id="numB" placeholder="?">
-            </div>
-            <div class="input-wrapper">
-                <span class="input-label">C:</span>
-                <input type="number" id="numC" placeholder="?">
+            <div class="terminal-body">
+                <h1>⬢ LOGIC GATE</h1>
+                <div class="divider"></div>
+
+                <div class="challenge-section">
+                    <h3>Solve the Logic Puzzle to Unlock Phase 3:</h3>
+                    <ul class="rules-list">
+                        <li><strong>Rule 1:</strong> A + B = 10</li>
+                        <li><strong>Rule 2:</strong> B &gt; A</li>
+                        <li><strong>Rule 3:</strong> C = A × B</li>
+                    </ul>
+                </div>
+
+                <div class="input-grid">
+                    <div class="input-wrapper">
+                        <label>A:</label>
+                        <input type="number" id="numA" min="0" max="10">
+                    </div>
+                    <div class="input-wrapper">
+                        <label>B:</label>
+                        <input type="number" id="numB" min="0" max="10">
+                    </div>
+                    <div class="input-wrapper">
+                        <label>C:</label>
+                        <input type="number" id="numC" min="0" max="100">
+                    </div>
+                </div>
+
+                <button onclick="checkLogic()">UNLOCK SYSTEM</button>
+                
+                <div id="result"></div>
+
+                <button id="nextBtn" onclick="goToPhase3()">PROCEED TO FINAL PHASE &gt;&gt;</button>
             </div>
         </div>
-
-        <button onclick="checkLogic()">⬢ UNLOCK SYSTEM</button>
-        
-        <div id="result"></div>
-        
-        <div class="attempts">Attempts: <span id="attemptCount">0</span></div>
     </div>
 
     <script>
-        let attempts = 0;
-
-        // Allow Enter key to submit
-        document.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                checkLogic();
-            }
-        });
-
         function checkLogic() {
-            // Get values
             let a = parseInt(document.getElementById('numA').value);
             let b = parseInt(document.getElementById('numB').value);
             let c = parseInt(document.getElementById('numC').value);
             let output = document.getElementById('result');
+            let nextBtn = document.getElementById('nextBtn');
 
-            // Increment attempts
-            attempts++;
-            document.getElementById('attemptCount').innerText = attempts;
+            // Clear previous classes
+            output.className = '';
+            output.innerHTML = '';
 
-            // Check for empty inputs
+            // Check if inputs are valid
             if (isNaN(a) || isNaN(b) || isNaN(c)) {
-                output.innerText = "⚠ ERROR: All fields required";
                 output.className = 'error';
+                output.innerHTML = "✗ ERROR | Please enter all values";
+                nextBtn.style.display = "none";
                 return;
             }
 
-            // The Logic Check
             if (a + b === 10 && b > a && c === a * b) {
-                output.innerText = "✓ ACCESS GRANTED | Welcome to GFG Stage 3!";
+                // Correct Answer: Multiple solutions exist (e.g., A=4, B=6, C=24)
                 output.className = 'success';
-                
-                // Update status bar
-                document.querySelector('.status-bar').innerHTML = 
-                    'STATUS: <span style="color: #00ff41;">UNLOCKED</span> | CANDIDATE VERIFIED';
-                
-                // Add success sound effect (visual feedback)
-                document.querySelector('.container').style.animation = 'none';
-                setTimeout(() => {
-                    document.querySelector('.container').style.animation = '';
-                }, 10);
-                
+                output.innerHTML = "✓ ACCESS GRANTED | Logic Verified<br>All conditions satisfied ✓";
+                nextBtn.style.display = "block";
             } else {
-                // Specific error messages
-                let errorMsg = "✗ ACCESS DENIED | ";
-                if (a + b !== 10) {
-                    errorMsg += "Rule 1 violated: A + B ≠ 10";
-                } else if (b <= a) {
-                    errorMsg += "Rule 2 violated: B ≯ A";
-                } else if (c !== a * b) {
-                    errorMsg += "Rule 3 violated: C ≠ A × B";
-                } else {
-                    errorMsg += "Logic error detected";
-                }
-                
-                output.innerText = errorMsg;
                 output.className = 'error';
+                output.innerHTML = "✗ ACCESS DENIED | Logic Error<br>Check your calculations";
+                nextBtn.style.display = "none";
             }
         }
+
+        function goToPhase3() {
+            window.location.href = "phase3-29.html";
+        }
+
+        // Allow Enter key to submit
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkLogic();
+                }
+            });
+        });
     </script>
 </body>
 </html>

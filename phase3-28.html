@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GFG Recruitment Portal - Access Control</title>
+    <title>GFG Phase 3 - Batch 2028</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
         * {
             margin: 0;
             padding: 0;
@@ -12,96 +14,90 @@
         }
 
         body {
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
             color: #e0e0e0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Share Tech Mono', 'Courier New', monospace;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
             padding: 20px;
             position: relative;
-            overflow-x: hidden;
         }
 
-        /* Animated background particles */
-        .bg-particles {
+        /* Animated grid background */
+        body::before {
+            content: "";
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 51, 51, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 51, 51, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
             pointer-events: none;
             z-index: 0;
         }
 
-        .particle {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: #00ff41;
-            border-radius: 50%;
-            opacity: 0.3;
-            animation: float 10s infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) translateX(0); }
-            50% { transform: translateY(-30px) translateX(20px); }
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
         }
 
         .container {
+            max-width: 600px;
+            width: 100%;
             position: relative;
             z-index: 1;
-            width: 100%;
-            max-width: 500px;
         }
 
-        .header-logo {
+        .phase-label {
             text-align: center;
-            margin-bottom: 30px;
-            animation: fadeInDown 0.6s ease;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255, 51, 51, 0.1);
+            border: 2px solid #ff3333;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 51, 51, 0.3);
         }
 
-        .header-logo h2 {
-            color: #00ff41;
-            font-size: clamp(1.5rem, 5vw, 2rem);
-            font-weight: 700;
+        .phase-label h3 {
+            font-size: 1.2em;
+            color: #ff5555;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(255, 85, 85, 0.6);
             letter-spacing: 2px;
-            text-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
         }
 
-        .header-logo p {
-            color: #888;
-            font-size: clamp(0.75rem, 2vw, 0.9rem);
-            margin-top: 8px;
-            text-transform: uppercase;
-            letter-spacing: 3px;
+        .phase-label p {
+            font-size: 0.9em;
+            color: #ff7777;
+            margin: 3px 0;
         }
 
         .card {
-            background: rgba(30, 30, 30, 0.95);
-            padding: clamp(30px, 6vw, 50px);
-            border-radius: 16px;
-            border: 1px solid #333;
+            background: rgba(45, 45, 45, 0.95);
+            border: 2px solid #444;
+            border-radius: 12px;
+            padding: 40px;
             text-align: center;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7),
-                        0 0 40px rgba(0, 255, 65, 0.1);
-            backdrop-filter: blur(10px);
-            animation: fadeInUp 0.6s ease;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
             position: relative;
             overflow: hidden;
         }
 
         .card::before {
-            content: '';
+            content: "";
             position: absolute;
             top: 0;
             left: -100%;
             width: 100%;
             height: 2px;
-            background: linear-gradient(90deg, transparent, #00ff41, transparent);
-            animation: scan 3s infinite;
+            background: linear-gradient(90deg, transparent, #ff3333, transparent);
+            animation: scan 3s linear infinite;
         }
 
         @keyframes scan {
@@ -110,339 +106,348 @@
         }
 
         h1 {
-            color: #ff3333;
-            font-size: clamp(1.75rem, 6vw, 2.5rem);
+            font-size: 2.2em;
             margin-bottom: 15px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-        
-        .status-badge {
-            background: #333;
-            color: #888;
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-size: clamp(0.7rem, 2vw, 0.85rem);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            display: inline-block;
-            margin-bottom: 25px;
-            font-weight: 600;
-            border: 1px solid #444;
-            transition: all 0.3s ease;
+            text-shadow: 0 0 20px rgba(255, 51, 51, 0.8);
+            letter-spacing: 3px;
         }
 
-        .message-box {
-            margin: 25px 0;
+        h1.denied {
+            color: #ff3333;
+        }
+
+        h1.granted {
+            color: #00ff41;
+            text-shadow: 0 0 20px rgba(0, 255, 65, 0.8);
+        }
+
+        .status-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #555;
+            border-radius: 8px;
             padding: 20px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 10px;
-            border-left: 3px solid #ff3333;
-            transition: all 0.3s ease;
+            margin: 25px 0;
         }
 
-        .message-box p {
-            font-size: clamp(0.9rem, 2.5vw, 1rem);
-            line-height: 1.6;
-            color: #bbb;
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #333;
         }
 
-        .message-box strong {
+        .status-row:last-child {
+            border-bottom: none;
+        }
+
+        .status-label {
+            color: #888;
+            font-size: 0.95em;
+        }
+
+        .status-value {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .status-value.denied {
+            color: #ff3333;
+        }
+
+        .status-value.granted {
             color: #00ff41;
         }
 
-        /* Admin Link */
+        #msg {
+            margin: 25px 0;
+            line-height: 1.6;
+            color: #aaa;
+            font-size: 1.05em;
+        }
+
+        #msg strong {
+            color: #ff5555;
+        }
+
+        #msg.success strong {
+            color: #00ff41;
+        }
+
         #adminLink {
-            display: none;
-            margin-top: 25px;
+            display: inline-block;
+            margin: 25px 0;
             padding: 15px 40px;
             background: linear-gradient(135deg, #00ff41 0%, #00cc33 100%);
             color: #000;
             text-decoration: none;
-            font-weight: 700;
-            font-size: clamp(0.9rem, 2.5vw, 1rem);
             border-radius: 8px;
-            animation: popIn 0.5s ease;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 20px rgba(0, 255, 65, 0.3);
+            font-weight: bold;
+            font-size: 1.1em;
+            border: 2px solid #00ff41;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+            transition: all 0.3s;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        #adminLink::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.2);
-            transition: left 0.5s ease;
-        }
-
-        #adminLink:hover::before {
-            left: 100%;
+            letter-spacing: 2px;
         }
 
         #adminLink:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0, 255, 65, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 40px rgba(0, 255, 65, 0.7);
         }
 
-        #adminLink:active {
-            transform: translateY(0);
-        }
-
-        @keyframes popIn {
-            0% { transform: scale(0.8); opacity: 0; }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        /* Buttons */
         .btn {
-            margin-top: 20px;
             padding: 12px 30px;
-            background: #333;
-            color: white;
-            border: 1px solid #444;
-            cursor: pointer;
-            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            background: linear-gradient(135deg, #444 0%, #222 100%);
+            color: #fff;
+            border: 2px solid #555;
             border-radius: 8px;
-            transition: all 0.3s ease;
-            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1em;
+            transition: all 0.3s;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            width: 100%;
-            max-width: 250px;
         }
 
         .btn:hover {
-            background: #444;
-            border-color: #555;
-            transform: translateY(-2px);
+            background: linear-gradient(135deg, #555 0%, #333 100%);
+            border-color: #666;
         }
 
-        .btn:active {
-            transform: translateY(0);
-        }
-
-        .hint {
+        .dev-hint {
             margin-top: 30px;
-            font-size: clamp(0.7rem, 2vw, 0.8rem);
-            color: #555;
-            line-height: 1.6;
-            padding: 15px;
-            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            background: rgba(255, 170, 0, 0.1);
+            border: 2px dashed #ffaa00;
             border-radius: 8px;
-            border: 1px dashed #333;
+            font-size: 0.9em;
+            color: #ffaa00;
         }
 
-        .hint strong {
-            color: #777;
+        .dev-hint strong {
+            display: block;
+            margin-bottom: 10px;
+            color: #ffcc00;
+            font-size: 1.1em;
         }
 
-        /* Success State Animations */
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.6; }
+        .dev-hint code {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
         }
 
-        .success-glow {
-            animation: pulse 2s infinite;
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: color 0.3s;
         }
 
-        /* Responsive Adjustments */
+        .back-link:hover {
+            color: #aaa;
+        }
+
+        /* Lock icon animation */
+        .lock-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        /* Responsive Design */
         @media (max-width: 768px) {
             body {
                 padding: 15px;
             }
 
-            .header-logo {
-                margin-bottom: 20px;
+            .card {
+                padding: 30px 20px;
             }
 
-            .card {
-                border-radius: 12px;
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .phase-label h3 {
+                font-size: 1em;
+            }
+
+            .status-box {
+                padding: 15px;
             }
 
             #adminLink {
-                padding: 14px 30px;
-                width: 100%;
-            }
-
-            .btn {
-                padding: 14px 25px;
-            }
-
-            .message-box {
-                padding: 15px;
+                padding: 12px 30px;
+                font-size: 1em;
             }
         }
 
         @media (max-width: 480px) {
-            .card::before {
-                display: none; /* Hide scan effect on very small screens */
+            .card {
+                padding: 25px 15px;
             }
 
-            .status-badge {
-                padding: 6px 16px;
+            h1 {
+                font-size: 1.5em;
+                letter-spacing: 1px;
             }
 
-            .hint {
-                font-size: 0.65rem;
-                padding: 12px;
+            .phase-label h3 {
+                font-size: 0.9em;
             }
-        }
 
-        /* Animations */
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
+            .phase-label p {
+                font-size: 0.8em;
             }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
+            .status-row {
+                flex-direction: column;
+                text-align: center;
+                gap: 5px;
             }
-            to {
-                opacity: 1;
-                transform: translateY(0);
+
+            #adminLink {
+                padding: 10px 20px;
+                font-size: 0.9em;
+                letter-spacing: 1px;
             }
-        }
 
-        /* Loading Animation */
-        .loading {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 2px solid #333;
-            border-top-color: #00ff41;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            vertical-align: middle;
-            margin-left: 10px;
-        }
+            .dev-hint {
+                padding: 15px;
+                font-size: 0.85em;
+            }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+            .lock-icon {
+                font-size: 2.5em;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Background Particles -->
-    <div class="bg-particles" id="particles"></div>
-
     <div class="container">
-        <div class="header-logo">
-            <h2>GFG TECH CLUB</h2>
-            <p>Recruitment Portal</p>
+        <div class="phase-label">
+            <h3>🔐 GeeksforGeeks Recruitment 2025</h3>
+            <p>Phase 3: Storage Manipulation</p>
+            <p>Batch 2028 Track - Final Challenge</p>
         </div>
 
         <div class="card">
-            <h1 id="title">ACCESS DENIED</h1>
-            <div class="status-badge" id="userStatus">Role: GUEST</div>
-            
-            <div class="message-box" id="messageBox">
-                <p id="message">
-                    Recruitment forms are strictly for users with <strong>Admin</strong> privileges.
-                    <br><br>
-                    Your current session has been logged as <strong>Guest</strong>.
-                </p>
+            <div class="lock-icon">🔒</div>
+            <h1 id="title" class="denied">ACCESS DENIED</h1>
+
+            <div class="status-box">
+                <div class="status-row">
+                    <span class="status-label">SYSTEM STATUS:</span>
+                    <span class="status-value denied" id="statusValue">RESTRICTED</span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">USER ROLE:</span>
+                    <span class="status-value denied" id="roleValue">GUEST</span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">PERMISSIONS:</span>
+                    <span class="status-value denied">READ ONLY</span>
+                </div>
             </div>
 
-            <a href="https://forms.google.com/your-real-form-link" id="adminLink" target="_blank">
-                🎯 OPEN APPLICATION FORM
+            <p id="msg">
+                Recruitment forms are strictly for <strong>ADMIN</strong> users only.
+                <br><br>
+                Current access level is insufficient to proceed.
+            </p>
+
+            <a href="https://forms.google.com/your-form-link" id="adminLink" target="_blank" style="display: none;">
+                OPEN FINAL RECRUITMENT FORM
             </a>
 
-            <button class="btn" onclick="location.reload()">
-                🔄 Refresh Session
-            </button>
+            <button class="btn" onclick="location.reload()">↻ Refresh Session</button>
 
-            <div class="hint">
-                <strong>[Dev Hint]:</strong> User roles are stored locally to save server load.<br>
-                Check your <strong>Application → Storage → Local Storage</strong>.
+            <div class="dev-hint">
+                <strong>[💡 DEVELOPER HINT]</strong>
+                User roles are stored in Local Storage under the key:
+                <br><br>
+                <code>'tech_club_role'</code>
+                <br><br>
+                → Open DevTools (F12)<br>
+                → Navigate to Application/Storage tab<br>
+                → Find Local Storage → Current domain<br>
+                → Change the value to unlock access
             </div>
+
+            <a href="index.html" class="back-link">← Back to Home</a>
         </div>
     </div>
 
     <script>
-        // Create floating particles
-        function createParticles() {
-            const particlesContainer = document.getElementById('particles');
-            const particleCount = window.innerWidth < 768 ? 20 : 40;
-            
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.top = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 10 + 's';
-                particle.style.animationDuration = (Math.random() * 10 + 5) + 's';
-                particlesContainer.appendChild(particle);
-            }
-        }
+        // Automatically set to guest and deny access on page load
+        localStorage.setItem('tech_club_role', 'guest');
 
-        createParticles();
-
-        // Main Logic
-        if (!localStorage.getItem('tech_club_role')) {
-            localStorage.setItem('tech_club_role', 'guest');
-        }
-
-        const role = localStorage.getItem('tech_club_role');
         const title = document.getElementById('title');
-        const status = document.getElementById('userStatus');
+        const statusValue = document.getElementById('statusValue');
+        const roleValue = document.getElementById('roleValue');
         const link = document.getElementById('adminLink');
-        const msg = document.getElementById('message');
-        const messageBox = document.getElementById('messageBox');
+        const msg = document.getElementById('msg');
+        const lockIcon = document.querySelector('.lock-icon');
 
-        if (role === 'admin' || role === 'ADMIN') {
-            // SUCCESS STATE
-            title.innerText = "ACCESS GRANTED";
-            title.style.color = "#00ff41";
-            title.classList.add('success-glow');
+        function updateAccess() {
+            const currentRole = localStorage.getItem('tech_club_role');
             
-            status.innerText = "Role: ADMIN ✓";
-            status.style.background = "linear-gradient(135deg, #004400, #006600)";
-            status.style.color = "#00ff41";
-            status.style.borderColor = "#00ff41";
-            
-            messageBox.style.borderLeftColor = "#00ff41";
-            msg.innerHTML = "✅ <strong>Identity verified.</strong><br><br>Welcome to the GFG Tech Club recruitment process. You may now proceed to submit your application.";
-            
-            link.style.display = "inline-block";
-            
-            // Success sound effect (optional, silent by default)
-            // new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBzJ85PPPgjMGG2m88diPNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBzJ85PPPgjMGG2m88diPNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBzJ85PPPgjMGG2m88diPNwgZaLvt559NEAxQp+Pw').play();
-        } else {
-            // FAIL STATE
-            if (role !== 'guest') {
-                localStorage.setItem('tech_club_role', 'guest');
+            if (currentRole === 'admin' || currentRole === 'ADMIN') {
+                title.innerText = "ACCESS GRANTED";
+                title.className = "granted";
+                
+                statusValue.innerText = "AUTHORIZED";
+                statusValue.className = "status-value granted";
+                
+                roleValue.innerText = "ADMIN";
+                roleValue.className = "status-value granted";
+                
+                msg.innerHTML = "Identity Verified. Welcome to <strong>Batch 2028</strong> Final Selection.<br><br>You have successfully manipulated Local Storage!";
+                msg.className = "success";
+                
+                lockIcon.textContent = "🔓";
+                
+                link.style.display = "inline-block";
+            } else {
+                title.innerText = "ACCESS DENIED";
+                title.className = "denied";
+                
+                statusValue.innerText = "RESTRICTED";
+                statusValue.className = "status-value denied";
+                
+                roleValue.innerText = "GUEST";
+                roleValue.className = "status-value denied";
+                
+                msg.innerHTML = "Recruitment forms are strictly for <strong>ADMIN</strong> users only.<br><br>Current access level is insufficient to proceed.";
+                msg.className = "";
+                
+                lockIcon.textContent = "🔒";
+                
+                link.style.display = "none";
             }
         }
 
-        // Mobile touch feedback
-        if ('ontouchstart' in window) {
-            document.querySelectorAll('.btn, #adminLink').forEach(el => {
-                el.addEventListener('touchstart', function() {
-                    this.style.transform = 'scale(0.98)';
-                });
-                el.addEventListener('touchend', function() {
-                    this.style.transform = '';
-                });
-            });
-        }
+        // Initial check
+        updateAccess();
+
+        // Monitor localStorage changes
+        window.addEventListener('storage', updateAccess);
+
+        // Poll for changes (in case same-page modifications)
+        setInterval(updateAccess, 500);
     </script>
 </body>
 </html>

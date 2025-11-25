@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GFG Recruitment - Stage 2 Challenge</title>
+    <title>GFG Phase 2 - Batch 2028</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
         * {
             margin: 0;
             padding: 0;
@@ -12,396 +14,234 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #00ff41;
+            font-family: 'Share Tech Mono', 'Courier New', monospace;
             min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             padding: 20px;
             position: relative;
             overflow-x: hidden;
-            overflow-y: auto;
         }
 
+        /* Matrix background effect */
         body::before {
-            content: '';
+            content: "";
             position: fixed;
-            width: 300px;
-            height: 300px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            top: -100px;
-            left: -100px;
-            animation: float 20s infinite ease-in-out;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        body::after {
-            content: '';
-            position: fixed;
-            width: 400px;
-            height: 400px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 50%;
-            bottom: -150px;
-            right: -150px;
-            animation: float 25s infinite ease-in-out reverse;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            33% { transform: translate(100px, -100px) rotate(120deg); }
-            66% { transform: translate(-50px, 50px) rotate(240deg); }
-        }
-
-        /* Particle effects */
-        .particle {
-            position: fixed;
-            width: 4px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.6);
-            border-radius: 50%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 65, 0.03) 2px, rgba(0, 255, 65, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 255, 65, 0.03) 2px, rgba(0, 255, 65, 0.03) 4px);
             pointer-events: none;
             z-index: 0;
-            animation: rise 8s linear infinite;
-        }
-
-        @keyframes rise {
-            0% {
-                transform: translateY(100vh) scale(0);
-                opacity: 0;
-            }
-            10% {
-                opacity: 1;
-            }
-            90% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100vh) scale(1);
-                opacity: 0;
-            }
         }
 
         .container {
+            max-width: 700px;
+            width: 100%;
             position: relative;
             z-index: 1;
-            max-width: 500px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 20px 0;
+        }
+
+        .phase-label {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 255, 65, 0.1);
+            border: 2px solid #00ff41;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+        }
+
+        .phase-label h3 {
+            font-size: 1.2em;
+            color: #00ffff;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .phase-label p {
+            font-size: 0.9em;
+            color: #00ff41;
+            margin: 3px 0;
         }
 
         .card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 50px 40px;
-            border-radius: 20px;
-            box-shadow: 
-                0 20px 60px rgba(0, 0, 0, 0.3),
-                0 0 0 1px rgba(255, 255, 255, 0.5);
-            text-align: center;
-            animation: slideUp 0.6s ease-out;
+            background: rgba(10, 10, 10, 0.95);
+            border: 2px solid #00ff41;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 0 40px rgba(0, 255, 65, 0.4), inset 0 0 20px rgba(0, 255, 65, 0.1);
             position: relative;
-            overflow: hidden;
-        }
-
-        @media (max-width: 600px) {
-            .card {
-                padding: 40px 20px;
-                border-radius: 15px;
-            }
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .card::before,
-        .card::after {
-            content: '';
-            position: absolute;
-            width: 60px;
-            height: 60px;
-            border: 3px solid #667eea;
-            opacity: 0.3;
-            transition: all 0.3s ease;
-        }
-
-        .card:hover::before,
-        .card:hover::after {
-            opacity: 0.5;
-            border-color: #764ba2;
         }
 
         .card::before {
-            top: 15px;
-            left: 15px;
-            border-right: none;
-            border-bottom: none;
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ff41, #00ffff, #00ff41);
+            border-radius: 15px;
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(10px);
         }
 
-        .card::after {
-            bottom: 15px;
-            right: 15px;
-            border-left: none;
-            border-top: none;
-        }
-
-        .logo {
-            font-size: 3em;
-            margin-bottom: 15px;
-            animation: pulse 2s ease-in-out infinite;
-            filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.3));
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        h2 {
-            color: #2d3748;
+        h1 {
+            text-align: center;
             font-size: 2em;
             margin-bottom: 10px;
-            font-weight: 700;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            color: #00ffff;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+            letter-spacing: 2px;
         }
 
-        @media (max-width: 480px) {
-            h2 {
-                font-size: 1.5em;
-            }
-            
-            .logo {
-                font-size: 2.5em;
-            }
+        .subtitle {
+            text-align: center;
+            color: #00ff41;
+            margin-bottom: 30px;
+            font-size: 0.95em;
         }
 
-        .stage-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-size: 0.85em;
-            font-weight: 600;
-            margin-bottom: 20px;
-            letter-spacing: 1px;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-            animation: glow 2s ease-in-out infinite;
+        .challenge-box {
+            background: rgba(0, 255, 65, 0.05);
+            border-left: 4px solid #00ff41;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
         }
 
-        @keyframes glow {
-            0%, 100% { box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); }
-            50% { box-shadow: 0 4px 25px rgba(102, 126, 234, 0.6); }
-        }
-
-        p {
-            color: #4a5568;
-            margin-bottom: 25px;
+        .challenge-box h3 {
+            color: #00ffff;
+            margin-bottom: 10px;
             font-size: 1.1em;
+        }
+
+        .challenge-box p {
+            color: #aaa;
             line-height: 1.6;
-        }
-
-        .input-wrapper {
-            position: relative;
-            margin-bottom: 25px;
-        }
-
-        .input-wrapper::before {
-            content: '👤';
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 1.2em;
-            opacity: 0.5;
-            pointer-events: none;
-            transition: all 0.3s ease;
-        }
-
-        .input-wrapper.focused::before {
-            opacity: 1;
-            transform: translateY(-50%) scale(1.1);
+            margin-bottom: 10px;
         }
 
         input {
-            padding: 15px 20px 15px 50px;
             width: 100%;
-            border: 2px solid #e2e8f0;
-            border-radius: 10px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #00ff41;
+            border-radius: 8px;
+            color: #00ff41;
+            font-family: 'Share Tech Mono', monospace;
             font-size: 1em;
-            transition: all 0.3s ease;
-            background: #f7fafc;
+            margin: 20px 0;
+            transition: all 0.3s;
         }
 
         input:focus {
             outline: none;
-            border-color: #667eea;
-            background: white;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+            border-color: #00ffff;
+        }
+
+        input::placeholder {
+            color: rgba(170, 170, 170, 0.6);
         }
 
         button {
-            padding: 15px 40px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 1.1em;
-            font-weight: 600;
-            transition: all 0.3s ease;
             width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #444 0%, #222 100%);
+            border: 2px solid #666;
+            border-radius: 8px;
+            color: #999;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: not-allowed;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
         }
 
         button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.2);
-            transition: left 0.5s ease;
+            content: "🔒 ";
+            margin-right: 10px;
         }
 
-        button:hover::before {
-            left: 100%;
+        button:not([disabled]) {
+            background: linear-gradient(135deg, #00ff41 0%, #00cc33 100%);
+            border-color: #00ff41;
+            color: #000;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
         }
 
-        button:hover {
+        button:not([disabled])::before {
+            content: "✓ ";
+        }
+
+        button:not([disabled]):hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+            box-shadow: 0 5px 40px rgba(0, 255, 65, 0.7);
         }
 
-        button:disabled {
-            background: linear-gradient(135deg, #cbd5e0 0%, #a0aec0 100%);
-            color: #718096;
-            cursor: not-allowed;
-            box-shadow: none;
-            opacity: 0.7;
-        }
-
-        button:disabled:hover {
-            transform: none;
-            box-shadow: none;
-        }
-
-        button:disabled::before {
-            display: none;
-        }
-
-        .lock-icon {
-            display: inline-block;
-            margin-right: 8px;
-            font-size: 1.2em;
-            animation: shake 1s ease-in-out infinite;
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-5deg); }
-            75% { transform: rotate(5deg); }
+        button:not([disabled]):active {
+            transform: translateY(0);
         }
 
         .hint-box {
-            background: linear-gradient(135deg, #fff3cd 0%, #ffe8a3 100%);
+            margin-top: 30px;
+            background: rgba(255, 193, 7, 0.1);
             border: 2px solid #ffc107;
-            border-radius: 10px;
-            padding: 15px;
-            margin-top: 25px;
-            position: relative;
-            animation: pulseHint 3s ease-in-out infinite;
-            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
+            border-radius: 8px;
+            padding: 20px;
         }
 
-        @keyframes pulseHint {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.02); }
-        }
-
-        .hint-icon {
-            font-size: 1.5em;
-            margin-bottom: 8px;
-            animation: bounce 2s ease-in-out infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
+        .hint-box strong {
+            color: #ffc107;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
         }
 
         .hint-box p {
-            font-size: 0.9em;
-            color: #856404;
-            margin: 0;
-            line-height: 1.5;
+            color: #ffeb3b;
+            line-height: 1.6;
+            margin: 5px 0;
         }
 
-        .hint-code {
-            font-family: 'Courier New', monospace;
-            background: rgba(0, 0, 0, 0.1);
+        .hint-box code {
+            background: rgba(0, 0, 0, 0.5);
             padding: 2px 8px;
-            border-radius: 4px;
-            font-weight: 600;
-            color: #664d03;
-            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 3px;
+            color: #00ff41;
         }
 
-        .hint-button {
-            margin-top: 15px;
-            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.9em;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 10px rgba(237, 137, 54, 0.3);
-            width: 100%;
-        }
-
-        .hint-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(237, 137, 54, 0.5);
-        }
-
-        /* Puzzle Modal */
-        .puzzle-modal {
+        /* Modal */
+        .modal {
             display: none;
             position: fixed;
             top: 0;
             left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(8px);
-            z-index: 2000;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
             justify-content: center;
             align-items: center;
-            padding: 20px;
-            overflow-y: auto;
+            z-index: 1000;
+            animation: fadeIn 0.3s;
         }
 
-        .puzzle-modal.show {
+        .modal.show {
             display: flex;
-            animation: fadeIn 0.3s ease;
         }
 
         @keyframes fadeIn {
@@ -409,655 +249,222 @@
             to { opacity: 1; }
         }
 
-        .puzzle-content {
-            background: #0a0a0a;
-            border: 2px solid #00ff41;
+        .modal-content {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            border: 3px solid #00ff41;
+            border-radius: 15px;
             padding: 40px;
-            border-radius: 10px;
-            max-width: 500px;
-            width: 100%;
-            animation: scaleIn 0.4s ease;
-            box-shadow: 
-                0 0 30px rgba(0, 255, 65, 0.3),
-                inset 0 0 20px rgba(0, 255, 65, 0.05);
-            position: relative;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0, 255, 65, 0.6);
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from { 
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h2 {
+            color: #00ff41;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 255, 65, 0.8);
+        }
+
+        .modal-content p {
+            color: #00ffff;
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+
+        .access-granted {
+            background: rgba(0, 255, 65, 0.1);
+            border: 2px solid #00ff41;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1.3em;
+            color: #00ff41;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.8);
+            letter-spacing: 3px;
+        }
+
+        .success-btn {
+            background: linear-gradient(135deg, #00ff41 0%, #00cc33 100%);
+            border: 2px solid #00ff41;
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .success-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 30px rgba(0, 255, 65, 0.7);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .phase-label h3 {
+                font-size: 1em;
+            }
+
+            .phase-label p {
+                font-size: 0.8em;
+            }
+
+            button {
+                padding: 15px;
+                font-size: 1em;
+            }
+
+            .hint-box {
+                padding: 15px;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+
+            .modal-content h2 {
+                font-size: 1.5em;
+            }
         }
 
         @media (max-width: 480px) {
-            .puzzle-content {
-                padding: 30px 20px;
+            h1 {
+                font-size: 1.3em;
             }
-        }
 
-        @keyframes scaleIn {
-            from {
-                transform: scale(0.8);
-                opacity: 0;
+            .card {
+                padding: 20px;
             }
-            to {
-                transform: scale(1);
-                opacity: 1;
+
+            input, button {
+                font-size: 0.9em;
             }
-        }
 
-        .puzzle-content h3 {
-            color: #00ff41;
-            font-size: 1.4em;
-            margin-bottom: 20px;
-            text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
-            letter-spacing: 2px;
-            font-family: 'Courier New', monospace;
-            animation: flicker 2s ease-in-out infinite;
-        }
-
-        @keyframes flicker {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.95; }
-        }
-
-        .puzzle-status {
-            background: #1a1a1a;
-            padding: 8px;
-            margin-bottom: 20px;
-            border-left: 3px solid #00ff41;
-            font-size: 0.85em;
-            color: #00ff41;
-            font-family: 'Courier New', monospace;
-        }
-
-        .puzzle-content ul {
-            list-style: none;
-            margin: 20px 0;
-            padding-left: 0;
-            color: #fff;
-        }
-
-        .puzzle-content li {
-            margin: 12px 0;
-            padding-left: 25px;
-            position: relative;
-            line-height: 1.5;
-            font-size: 0.95em;
-            opacity: 0;
-            animation: slideInLeft 0.5s ease forwards;
-        }
-
-        .puzzle-content li:nth-child(1) { animation-delay: 0.1s; }
-        .puzzle-content li:nth-child(2) { animation-delay: 0.2s; }
-        .puzzle-content li:nth-child(3) { animation-delay: 0.3s; }
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-20px);
+            .challenge-box {
+                padding: 15px;
             }
-            to {
-                opacity: 1;
-                transform: translateX(0);
+
+            .access-granted {
+                font-size: 1.1em;
+                letter-spacing: 1px;
             }
-        }
-
-        .puzzle-content li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: #00ff41;
-            animation: blink 1.5s ease-in-out infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        .puzzle-inputs {
-            display: flex;
-            justify-content: space-around;
-            margin: 25px 0;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .puzzle-input-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .puzzle-label {
-            color: #00ff41;
-            font-weight: bold;
-            font-size: 1.1em;
-            text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
-            font-family: 'Courier New', monospace;
-        }
-
-        .puzzle-input {
-            background: #1a1a1a;
-            border: 2px solid #00ff41;
-            color: #00ff41;
-            padding: 10px;
-            width: 70px;
-            text-align: center;
-            font-size: 1.2em;
-            font-family: 'Courier New', Courier, monospace;
-            transition: all 0.3s ease;
-            border-radius: 5px;
-            font-weight: bold;
-        }
-
-        .puzzle-input:focus {
-            outline: none;
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
-            transform: scale(1.05);
-            background: #0f0f0f;
-        }
-
-        .puzzle-button {
-            margin-top: 20px;
-            background: #00ff41;
-            border: none;
-            padding: 12px 30px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 1.1em;
-            font-family: 'Courier New', Courier, monospace;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            transition: all 0.3s ease;
-            color: #000;
-            border-radius: 5px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .puzzle-button::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .puzzle-button:hover::after {
-            width: 300px;
-            height: 300px;
-        }
-
-        .puzzle-button:hover {
-            background: #00cc33;
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
-            transform: translateY(-2px);
-        }
-
-        .puzzle-result {
-            margin-top: 20px;
-            padding: 15px;
-            text-align: center;
-            font-weight: bold;
-            font-size: 1.1em;
-            min-height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 5px;
-            font-family: 'Courier New', monospace;
-        }
-
-        .puzzle-success {
-            background: rgba(0, 255, 65, 0.1);
-            border: 2px solid #00ff41;
-            color: #00ff41;
-            animation: successPulse 0.5s ease;
-        }
-
-        @keyframes successPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        .puzzle-error {
-            background: rgba(255, 0, 0, 0.1);
-            border: 2px solid #ff0033;
-            color: #ff0033;
-            animation: errorShake 0.5s ease;
-        }
-
-        @keyframes errorShake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
-        }
-
-        .close-puzzle {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: transparent;
-            border: 2px solid #00ff41;
-            color: #00ff41;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.2em;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-            transition: all 0.3s ease;
-        }
-
-        .close-puzzle:hover {
-            background: #00ff41;
-            color: #000;
-            transform: rotate(90deg);
-        }
-
-        /* Success Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(8px);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal.show {
-            display: flex;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .modal-content {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            max-width: 400px;
-            width: 100%;
-            animation: scaleIn 0.4s ease;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .modal-content::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
-            animation: shimmer 2s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
-
-        .success-icon {
-            font-size: 4em;
-            margin-bottom: 20px;
-            animation: bounceIn 1s ease;
-        }
-
-        @keyframes bounceIn {
-            0% { transform: scale(0); opacity: 0; }
-            50% { transform: scale(1.2); }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        .modal-content h3 {
-            color: #2d3748;
-            margin-bottom: 15px;
-            font-size: 1.8em;
-        }
-
-        .code-display {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px;
-            border-radius: 10px;
-            font-family: 'Courier New', monospace;
-            font-size: 1.5em;
-            font-weight: bold;
-            margin: 20px 0;
-            letter-spacing: 2px;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-            animation: codeReveal 0.8s ease;
-        }
-
-        @keyframes codeReveal {
-            0% {
-                transform: rotateX(90deg);
-                opacity: 0;
-            }
-            100% {
-                transform: rotateX(0deg);
-                opacity: 1;
-            }
-        }
-
-        .modal-button {
-            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 1em;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .modal-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.2);
-            transition: left 0.5s ease;
-        }
-
-        .modal-button:hover::before {
-            left: 100%;
-        }
-
-        .modal-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
-        }
-
-        .footer {
-            margin-top: 30px;
-            margin-bottom: 20px;
-            color: white;
-            text-align: center;
-            font-size: 0.9em;
-            opacity: 0.9;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Progress indicator */
-        .progress-dots {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            animation: dotPulse 1.5s ease-in-out infinite;
-        }
-
-        .dot:nth-child(1) { animation-delay: 0s; }
-        .dot:nth-child(2) { animation-delay: 0.3s; }
-        .dot:nth-child(3) { animation-delay: 0.6s; }
-
-        @keyframes dotPulse {
-            0%, 100% { transform: scale(1); opacity: 0.3; }
-            50% { transform: scale(1.3); opacity: 1; }
         }
     </style>
 </head>
 <body>
-    <!-- Particle effects -->
-    <script>
-        for (let i = 0; i < 15; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'particle';
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.animationDelay = Math.random() * 8 + 's';
-            particle.style.animationDuration = (8 + Math.random() * 4) + 's';
-            document.body.appendChild(particle);
-        }
-    </script>
-
     <div class="container">
+        <div class="phase-label">
+            <h3>🎯 GeeksforGeeks Recruitment 2025</h3>
+            <p>Phase 2: DOM Manipulation Challenge</p>
+            <p>Batch 2028 Track</p>
+        </div>
+
         <div class="card">
-            <div class="logo">🔐</div>
-            <h2>GFG Tech Recruitment</h2>
-            <div class="stage-badge">STAGE 2 - DOM MANIPULATION</div>
-            <p>Enter your name to proceed to the final stage.</p>
-            
-            <div class="input-wrapper" id="inputWrapper">
-                <input type="text" id="nameInput" placeholder="Enter Your Full Name" autocomplete="off">
+            <h1>⚡ DOM HACKING</h1>
+            <p class="subtitle">// Modify the DOM to unlock access</p>
+
+            <div class="challenge-box">
+                <h3>🎯 Mission Objective:</h3>
+                <p>The submit button is disabled. Your task is to enable it using browser DevTools and manipulate the DOM structure.</p>
+                <p style="color: #00ffff; margin-top: 10px;">💡 Skills Required: HTML/DOM inspection, Element manipulation</p>
             </div>
-            
+
+            <input type="text" id="nameInput" placeholder=">>> Enter Your Full Name">
+
             <button id="applyBtn" onclick="success()" disabled>
-                <span class="lock-icon">🔒</span>
-                Applications Closed
+                APPLICATIONS CLOSED
             </button>
-            
+
             <div class="hint-box">
-                <div class="hint-icon">💡</div>
-                <p id="hintText">
-                    <strong>Challenge:</strong> The door is locked, but you have the keys!<br>
-                    Use <span class="hint-code">Inspect Element</span> or <span class="hint-code">DevTools</span> to unlock the button.
-                </p>
-                <button class="hint-button" onclick="showPuzzle()">
-                    Need Help? Solve Puzzle to Unlock Hints
-                </button>
+                <strong>💡 Developer Hint:</strong>
+                <p>→ Right-click the button and select <code>Inspect Element</code></p>
+                <p>→ In the HTML view, find the <code>disabled</code> attribute</p>
+                <p>→ Delete the <code>disabled</code> attribute to unlock the button</p>
+                <p>→ Or double-click "disabled" in DevTools and press Delete</p>
             </div>
-            
-            <div class="progress-dots">
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-            </div>
-        </div>
-
-        <div class="footer">
-            GeeksforGeeks © 2024 | Building Coders for Tomorrow
         </div>
     </div>
 
-    <!-- Puzzle Modal -->
-    <div class="puzzle-modal" id="puzzleModal">
-        <div class="puzzle-content">
-            <button class="close-puzzle" onclick="closePuzzle()">×</button>
-            <h3>⬢ UNLOCK HINTS</h3>
-            
-            <div class="puzzle-status">
-                STATUS: LOCKED | SOLVE TO ACCESS HINTS
-            </div>
-
-            <p style="color: #fff; font-size: 0.95em; margin-bottom: 15px;">
-                Enter three numbers (A, B, C) that satisfy these rules:
-            </p>
-            
-            <ul>
-                <li>A + B must equal 10.</li>
-                <li>B must be larger than A.</li>
-                <li>C must be A multiplied by B.</li>
-            </ul>
-
-            <div class="puzzle-inputs">
-                <div class="puzzle-input-wrapper">
-                    <span class="puzzle-label">A:</span>
-                    <input type="number" id="numA" class="puzzle-input" placeholder="?">
-                </div>
-                <div class="puzzle-input-wrapper">
-                    <span class="puzzle-label">B:</span>
-                    <input type="number" id="numB" class="puzzle-input" placeholder="?">
-                </div>
-                <div class="puzzle-input-wrapper">
-                    <span class="puzzle-label">C:</span>
-                    <input type="number" id="numC" class="puzzle-input" placeholder="?">
-                </div>
-            </div>
-
-            <button class="puzzle-button" onclick="checkPuzzle()">⬢ UNLOCK</button>
-            
-            <div id="puzzleResult" class="puzzle-result" style="display: none;"></div>
-        </div>
-    </div>
-
-    <!-- Success Modal -->
     <div class="modal" id="successModal">
         <div class="modal-content">
-            <div class="success-icon">🎉</div>
-            <h3>Congratulations!</h3>
-            <p>You've successfully modified the DOM!</p>
-            
-            <div class="code-display">
-                HTML-HACKER
+            <h2>🎉 HACK SUCCESSFUL!</h2>
+            <p>You have successfully modified the DOM structure.</p>
+
+            <div class="access-granted">
+                &gt;&gt; ACCESS GRANTED &lt;&lt;
             </div>
-            
-            <p style="font-size: 0.95em; color: #4a5568;">
-                Write this code on your recruitment form to proceed to Stage 3.
-            </p>
-            
-            <button class="modal-button" onclick="closeModal()">Got It! ✓</button>
+
+            <p style="color: #00ff41;">DOM manipulation verified ✓</p>
+            <p style="color: #aaa; font-size: 0.9em;">Proceeding to Phase 3...</p>
+
+            <button class="success-btn" onclick="goToPhase3()">
+                ENTER PHASE 3 →
+            </button>
         </div>
     </div>
 
     <script>
         const nameInput = document.getElementById('nameInput');
-        const inputWrapper = document.getElementById('inputWrapper');
-        let puzzleSolved = false;
+        const applyBtn = document.getElementById('applyBtn');
 
-        // Input focus animation
-        nameInput.addEventListener('focus', () => {
-            inputWrapper.classList.add('focused');
-        });
-
-        nameInput.addEventListener('blur', () => {
-            inputWrapper.classList.remove('focused');
-        });
-
-        function showPuzzle() {
-            document.getElementById('puzzleModal').classList.add('show');
-        }
-
-        function closePuzzle() {
-            document.getElementById('puzzleModal').classList.remove('show');
-        }
-
-        function checkPuzzle() {
-            let a = parseInt(document.getElementById('numA').value);
-            let b = parseInt(document.getElementById('numB').value);
-            let c = parseInt(document.getElementById('numC').value);
-            let output = document.getElementById('puzzleResult');
-
-            output.style.display = 'flex';
-
-            if (isNaN(a) || isNaN(b) || isNaN(c)) {
-                output.innerText = "⚠ ERROR: All fields required";
-                output.className = 'puzzle-result puzzle-error';
-                return;
-            }
-
-            if (a + b === 10 && b > a && c === a * b) {
-                output.innerText = "✓ PUZZLE SOLVED! Hints Unlocked!";
-                output.className = 'puzzle-result puzzle-success';
-                puzzleSolved = true;
-                
-                document.querySelector('.puzzle-status').innerHTML = 
-                    'STATUS: <span style="color: #00ff41;">UNLOCKED</span> | HINTS AVAILABLE';
-                
-                setTimeout(() => {
-                    closePuzzle();
-                    showHintsAfterPuzzle();
-                }, 1500);
-            } else {
-                let errorMsg = "✗ INCORRECT | ";
-                if (a + b !== 10) {
-                    errorMsg += "Rule 1 violated: A + B ≠ 10";
-                } else if (b <= a) {
-                    errorMsg += "Rule 2 violated: B ≯ A";
-                } else if (c !== a * b) {
-                    errorMsg += "Rule 3 violated: C ≠ A × B";
+        // Monitor button state changes
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'disabled') {
+                    if (!applyBtn.disabled) {
+                        applyBtn.textContent = 'ACCESS GRANTED';
+                    }
                 }
-                
-                output.innerText = errorMsg;
-                output.className = 'puzzle-result puzzle-error';
-            }
-        }
-
-        function showHintsAfterPuzzle() {
-            const hintText = document.getElementById('hintText');
-            const hintButton = document.querySelector('.hint-button');
-            
-            hintText.innerHTML = `
-                <strong>✓ Hints Unlocked!</strong><br>
-                <strong>Step 1:</strong> Right-click on the "Applications Closed" button above<br>
-                <strong>Step 2:</strong> Select <span class="hint-code">Inspect</span> or <span class="hint-code">Inspect Element</span><br>
-                <strong>Step 3:</strong> Find the <span class="hint-code">&lt;button&gt;</span> tag with <span class="hint-code">disabled</span> attribute<br>
-                <strong>Step 4:</strong> Delete the entire <span class="hint-code">disabled</span> attribute<br>
-                <span style="font-size: 0.85em; color: #666;">💡 Tip: Right-click on "disabled" → Delete Attribute</span>
-            `;
-            
-            hintButton.style.display = 'none';
-        }
-
-        // Allow Enter key in puzzle
-        document.getElementById('puzzleModal').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                checkPuzzle();
-            }
+            });
         });
 
-        // Close puzzle modal when clicking outside
-        document.getElementById('puzzleModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closePuzzle();
-            }
-        });
-
-        // Close success modal when clicking outside
-        document.getElementById('successModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeModal();
-            }
+        observer.observe(applyBtn, {
+            attributes: true
         });
 
         function success() {
-            const name = nameInput.value.trim();
-            
-            if (name.length === 0) {
-                alert('Please enter your name first!');
-                nameInput.focus();
+            if (nameInput.value.trim().length === 0) {
+                alert('⚠ Please enter your name first!');
                 return;
             }
-
             document.getElementById('successModal').classList.add('show');
-            
-            console.log('%c🎉 SUCCESS! DOM Manipulation Complete!', 'color: #48bb78; font-size: 20px; font-weight: bold;');
-            console.log('%cCandidate Name: ' + name, 'color: #667eea; font-size: 14px;');
-            console.log('%cChallenge Code: HTML-HACKER', 'color: #764ba2; font-size: 16px; font-weight: bold;');
         }
 
-        function closeModal() {
-            document.getElementById('successModal').classList.remove('show');
+        function goToPhase3() {
+            window.location.href = "phase3-28.html";
         }
-
-        console.log('%c🔍 GFG Recruitment Challenge - Stage 2', 'color: #667eea; font-size: 18px; font-weight: bold;');
-        console.log('%c🎯 Hint: Solve the puzzle first to unlock hints!', 'color: #4a5568; font-size: 14px;');
     </script>
-
 </body>
 </html>

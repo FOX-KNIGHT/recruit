@@ -6,555 +6,83 @@
     <title>ROOT ACCESS REQUIRED</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: #000;
-            color: #0f0;
-            font-family: 'Share Tech Mono', 'Courier New', monospace;
-            height: 100vh;
-            overflow: hidden;
-            position: relative;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
-        /* Dark mode support */
-        @media (prefers-color-scheme: dark) {
-            body {
-                background-color: #000000;
-            }
-        }
-
-        /* Light mode support */
-        @media (prefers-color-scheme: light) {
-            body {
-                background-color: #0a0a0a;
-            }
-        }
-
-        /* Animated Background Matrix Effect */
-        #matrix-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            opacity: 0.05;
-        }
-
-        /* CRT Screen Effect */
-        body::before {
-            content: " ";
-            display: block;
-            position: absolute;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
-                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            z-index: 2;
-            background-size: 100% 2px, 3px 100%;
-            pointer-events: none;
-            animation: flicker 0.15s infinite;
-        }
-
-        /* Screen flicker */
-        @keyframes flicker {
-            0% { opacity: 0.97; }
-            50% { opacity: 0.99; }
-            100% { opacity: 0.97; }
-        }
-
-        /* Vignette effect */
-        body::after {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            box-shadow: inset 0 0 200px rgba(0,0,0,0.9);
-            pointer-events: none;
-            z-index: 3;
-        }
-
-        #terminal-container {
-            position: relative;
-            z-index: 1;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            padding: 20px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        /* Tablet adjustments */
-        @media (max-width: 1024px) {
-            #terminal-container {
-                padding: 15px;
-                max-width: 100%;
-            }
-        }
-
-        /* Mobile adjustments */
-        @media (max-width: 768px) {
-            #terminal-container {
-                padding: 10px;
-            }
-        }
-
-        /* Small mobile */
-        @media (max-width: 480px) {
-            #terminal-container {
-                padding: 8px;
-            }
-        }
-
-        #header {
-            border: 2px solid #0f0;
-            padding: 10px;
-            margin-bottom: 15px;
-            text-align: center;
-            background: rgba(0, 255, 0, 0.03);
-            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
-            animation: glow 2s ease-in-out infinite alternate;
-        }
-
-        #header h1 {
-            font-size: 1.5em;
-            letter-spacing: 3px;
-            text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
-        }
-
-        #header div {
-            font-size: 0.8em;
-            margin-top: 5px;
-        }
-
-        /* Tablet header */
-        @media (max-width: 1024px) {
-            #header h1 {
-                font-size: 1.3em;
-                letter-spacing: 2px;
-            }
-            
-            #header div {
-                font-size: 0.75em;
-            }
-        }
-
-        /* Mobile header */
-        @media (max-width: 768px) {
-            #header {
-                padding: 8px;
-                margin-bottom: 10px;
-            }
-            
-            #header h1 {
-                font-size: 1em;
-                letter-spacing: 1px;
-            }
-            
-            #header div {
-                font-size: 0.7em;
-            }
-        }
-
-        /* Small mobile header */
-        @media (max-width: 480px) {
-            #header {
-                padding: 6px;
-            }
-            
-            #header h1 {
-                font-size: 0.85em;
-                letter-spacing: 0.5px;
-            }
-            
-            #header div {
-                font-size: 0.65em;
-            }
-        }
-
-        @keyframes glow {
-            from { box-shadow: 0 0 10px rgba(0, 255, 0, 0.3); }
-            to { box-shadow: 0 0 30px rgba(0, 255, 0, 0.5); }
-        }
-
-        #output {
-            flex-grow: 1;
-            overflow-y: auto;
-            overflow-x: hidden;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            margin-bottom: 15px;
-            padding-right: 10px;
-            line-height: 1.5;
-            font-size: 16px;
-        }
-
-        /* Tablet output */
-        @media (max-width: 1024px) {
-            #output {
-                font-size: 15px;
-                line-height: 1.4;
-            }
-        }
-
-        /* Mobile output */
-        @media (max-width: 768px) {
-            #output {
-                font-size: 14px;
-                line-height: 1.3;
-                margin-bottom: 10px;
-                padding-right: 5px;
-            }
-        }
-
-        /* Small mobile output */
-        @media (max-width: 480px) {
-            #output {
-                font-size: 12px;
-                line-height: 1.2;
-            }
-        }
-
-        #output::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        #output::-webkit-scrollbar-track {
-            background: rgba(0, 255, 0, 0.1);
-        }
-
-        #output::-webkit-scrollbar-thumb {
-            background: #0f0;
-            box-shadow: 0 0 10px #0f0;
-        }
-
-        .line {
-            margin-bottom: 4px;
-            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
-            animation: fadeIn 0.3s ease-in;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateX(-10px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        .error {
-            color: #ff0040;
-            text-shadow: 0 0 10px rgba(255, 0, 64, 0.8);
-            animation: errorPulse 0.5s ease-in-out;
-        }
-
-        @keyframes errorPulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        .system {
-            color: #00ffff;
-            text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
-        }
-
-        .warning {
-            color: #ffaa00;
-            text-shadow: 0 0 8px rgba(255, 170, 0, 0.6);
-        }
-
-        .success {
-            color: #00ff00;
-            text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
-            font-weight: bold;
-        }
-
-        .hidden { color: #0a0a0a; }
-        
-        .input-line {
-            display: none;
-            align-items: center;
-            border-top: 2px solid #0f0;
-            padding-top: 10px;
-            box-shadow: 0 -2px 20px rgba(0, 255, 0, 0.2);
-        }
-
-        .prompt {
-            color: #ff00ff;
-            margin-right: 10px;
-            font-weight: bold;
-            text-shadow: 0 0 8px rgba(255, 0, 255, 0.6);
-        }
-        
-        input {
-            background: transparent;
-            border: none;
-            color: #0f0;
-            font-family: 'Share Tech Mono', 'Courier New', monospace;
-            font-size: 16px;
-            flex-grow: 1;
-            outline: none;
-            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
-        }
-
-        /* Tablet input */
-        @media (max-width: 1024px) {
-            input {
-                font-size: 15px;
-            }
-        }
-
-        /* Mobile input */
-        @media (max-width: 768px) {
-            input {
-                font-size: 14px;
-            }
-        }
-
-        /* Small mobile input */
-        @media (max-width: 480px) {
-            input {
-                font-size: 13px;
-            }
-        }
-
-        input.password-mode {
-            color: transparent;
-            text-shadow: none;
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 10px;
-            height: 20px;
-            background-color: #0f0;
-            animation: blink 0.8s step-end infinite;
-            box-shadow: 0 0 10px #0f0;
-        }
-
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-
-        /* ASCII Art styling */
-        .ascii-art {
-            color: #00ff00;
-            line-height: 1.2;
-            font-size: 0.8em;
-            text-shadow: 0 0 8px rgba(0, 255, 0, 0.4);
-        }
-
-        /* Responsive ASCII art */
-        @media (max-width: 1024px) {
-            .ascii-art {
-                font-size: 0.7em;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .ascii-art {
-                font-size: 0.5em;
-                line-height: 1.1;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .ascii-art {
-                font-size: 0.35em;
-                line-height: 1;
-            }
-        }
-
-        /* Hide ASCII art on very small screens */
-        @media (max-width: 360px) {
-            .ascii-art {
-                display: none;
-            }
-        }
-
-        /* Progress bar */
-        .progress-bar {
-            display: inline-block;
-            width: 100%;
-            height: 20px;
-            border: 1px solid #0f0;
-            position: relative;
-            margin: 5px 0;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #0f0, #0a0);
-            width: 0%;
-            transition: width 0.3s;
-            box-shadow: 0 0 10px #0f0;
-        }
-
-        /* Typing indicator */
-        .typing::after {
-            content: '▋';
-            animation: blink 0.8s step-end infinite;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #000; color: #0f0; font-family: 'Share Tech Mono', 'Courier New', monospace; height: 100vh; overflow: hidden; user-select: none; }
+        #matrix-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.05; z-index: 0; }
+        #terminal-container { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; padding: 20px; max-width: 1400px; margin: 0 auto; }
+        #header { border: 2px solid #0f0; padding: 10px; margin-bottom: 15px; text-align: center; background: rgba(0, 255, 0, 0.03); box-shadow: 0 0 20px rgba(0, 255, 0, 0.3); animation: glow 2s infinite alternate; }
+        #output { flex-grow: 1; overflow-y: auto; white-space: pre-wrap; margin-bottom: 15px; line-height: 1.5; font-size: 16px; }
+        .line { margin-bottom: 4px; animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+        .error { color: #ff0040; text-shadow: 0 0 10px rgba(255, 0, 64, 0.8); }
+        .system { color: #00ffff; }
+        .warning { color: #ffaa00; }
+        .success { color: #00ff00; font-weight: bold; }
+        .input-line { display: none; align-items: center; border-top: 2px solid #0f0; padding-top: 10px; }
+        .prompt { color: #ff00ff; margin-right: 10px; font-weight: bold; }
+        input { background: transparent; border: none; color: #0f0; font-family: inherit; font-size: 16px; flex-grow: 1; outline: none; }
+        .cursor { display: inline-block; width: 10px; height: 20px; background-color: #0f0; animation: blink 0.8s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .batch-option { color: #fff; cursor: pointer; border: 1px solid #0f0; padding: 10px; margin: 10px 0; display: inline-block; width: 100%; max-width: 400px; transition: all 0.3s; }
+        .batch-option:hover { background: #0f0; color: #000; }
     </style>
 </head>
 <body>
     <canvas id="matrix-bg"></canvas>
-    
     <div id="terminal-container">
         <div id="header">
             <h1>◆ GeeksforGeeks RECRUITMENT PORTAL ◆</h1>
-            <div style="font-size: 0.8em; margin-top: 5px;">AUTHORIZED PERSONNEL ONLY</div>
+            <div>AUTHORIZED PERSONNEL ONLY</div>
         </div>
-        
         <div id="output"></div>
-        
         <div class="input-line" id="inputLine">
             <span class="prompt" id="promptText">candidate@gfg-recruit:~$</span>
-            <input type="text" id="cmdInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <input type="text" id="cmdInput" autocomplete="off" spellcheck="false">
             <span class="cursor"></span>
         </div>
     </div>
 
     <script>
-        // Matrix rain background
         const canvas = document.getElementById('matrix-bg');
         const ctx = canvas.getContext('2d');
-
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
-        const matrixChars = matrix.split("");
-        
-        // Responsive font size based on screen width
-        let fontSize = 14;
-        if (window.innerWidth <= 480) {
-            fontSize = 10;
-        } else if (window.innerWidth <= 768) {
-            fontSize = 12;
-        }
-        
-        const columns = canvas.width / fontSize;
-        const drops = [];
-
-        for (let x = 0; x < columns; x++) {
-            drops[x] = Math.random() * -100;
-        }
-
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*";
+        const drops = Array(Math.floor(canvas.width / 14)).fill(1);
         function drawMatrix() {
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            
-            ctx.fillStyle = '#0F0';
-            ctx.font = fontSize + 'px monospace';
-
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#0F0'; ctx.font = '14px monospace';
             for (let i = 0; i < drops.length; i++) {
-                const text = matrixChars[Math.floor(Math.random() * matrixChars.length)];
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-                
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
+                ctx.fillText(matrix[Math.floor(Math.random() * matrix.length)], i * 14, drops[i] * 14);
+                if (drops[i] * 14 > canvas.height && Math.random() > 0.975) drops[i] = 0;
                 drops[i]++;
             }
         }
-
         setInterval(drawMatrix, 35);
 
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            
-            // Update font size on resize
-            if (window.innerWidth <= 480) {
-                fontSize = 10;
-            } else if (window.innerWidth <= 768) {
-                fontSize = 12;
-            } else {
-                fontSize = 14;
-            }
-        });
-
-        // Terminal logic
         const output = document.getElementById('output');
         const inputLine = document.getElementById('inputLine');
         const cmdInput = document.getElementById('cmdInput');
         const promptText = document.getElementById('promptText');
         
-        const RECRUIT_LINK = "https://forms.google.com/your-actual-link";
-        const PASSWORD = "gfg2025";
-        
         let isPasswordMode = false;
-        let commandHistory = [];
-        let historyIndex = -1;
-
-        const asciiLogo = `
-     ██████╗ ███████╗ ██████╗     ██████╗ ███████╗ ██████╗ 
-    ██╔════╝ ██╔════╝██╔════╝     ██╔══██╗██╔════╝██╔════╝ 
-    ██║  ███╗█████╗  ██║  ███╗    ██████╔╝█████╗  ██║      
-    ██║   ██║██╔══╝  ██║   ██║    ██╔══██╗██╔══╝  ██║      
-    ╚██████╔╝██║     ╚██████╔╝    ██║  ██║███████╗╚██████╗ 
-     ╚═════╝ ╚═╝      ╚═════╝     ╚═╝  ╚═╝╚══════╝ ╚═════╝ 
-                  RECRUITMENT SYSTEM 2025
-        `;
-
-        // Simplified ASCII for small screens
-        const asciiLogoMobile = `
-     ██████╗ ███████╗ ██████╗ 
-    ██╔════╝ ██╔════╝██╔════╝ 
-    ██║  ███╗█████╗  ██║  ███╗
-    ██║   ██║██╔══╝  ██║   ██║
-    ╚██████╔╝██║     ╚██████╔╝
-     ╚═════╝ ╚═╝      ╚═════╝ 
-       RECRUITMENT 2025
-        `;
-
-        // Choose ASCII based on screen size
-        const selectedLogo = window.innerWidth <= 480 ? asciiLogoMobile : asciiLogo;
+        let isSelectionMode = false;
+        const PASSWORD = "gfg2025";
 
         const bootText = [
-            { text: selectedLogo, delay: 100, type: "ascii-art" },
-            { text: "═".repeat(60), delay: 300, type: "system" },
-            { text: "[INIT] GeeksforGeeks Recruitment System v2025", delay: 500, type: "system" },
-            { text: "[LOAD] Loading candidate database.......... [OK]", delay: 900, type: "system" },
-            { text: "[AUTH] Checking access permissions.......", delay: 1300, type: "system" },
-            { text: "[FAIL] ADMIN ACCESS DENIED", delay: 1700, type: "error" },
-            { text: "[WARN] Security protocol engaged", delay: 2000, type: "warning" },
-            { text: "[INFO] Initiating Guest Mode...", delay: 2300, type: "system" },
-            { text: "═".repeat(60), delay: 2600, type: "system" },
-            { text: "", delay: 2700, type: "normal" },
-            { text: "Welcome to GeeksforGeeks Recruitment Portal.", delay: 2800, type: "success" },
-            { text: "Ready to prove your skills? Let's begin.", delay: 3000, type: "success" },
-            { text: "", delay: 3100, type: "normal" },
-            { text: "Type 'help' to see available commands.", delay: 3200, type: "normal" }
+            { text: "   RECRUITMENT SYSTEM 2025   ", type: "success" },
+            { text: "=============================", type: "system" },
+            { text: "[INIT] System Boot...", delay: 500, type: "system" },
+            { text: "[AUTH] Access required to proceed.", delay: 800, type: "warning" },
+            { text: "Type 'help' for commands or 'unlock' to login.", delay: 1000, type: "normal" }
         ];
 
         let bootIndex = 0;
-
         function runBoot() {
             if (bootIndex < bootText.length) {
                 const line = bootText[bootIndex];
-                setTimeout(() => {
-                    print(line.text, line.type);
-                    bootIndex++;
-                    runBoot();
-                }, line.delay - (bootIndex > 0 ? bootText[bootIndex-1].delay : 0));
-            } else {
-                inputLine.style.display = "flex";
-                cmdInput.focus();
-            }
+                setTimeout(() => { print(line.text, line.type); bootIndex++; runBoot(); }, line.delay || 100);
+            } else { inputLine.style.display = "flex"; cmdInput.focus(); }
         }
-
         runBoot();
 
         function print(text, type = "normal") {
@@ -565,235 +93,75 @@
             output.scrollTop = output.scrollHeight;
         }
 
-        function typeText(text, type = "normal", callback) {
-            let index = 0;
-            const div = document.createElement('div');
-            div.className = "line typing " + type;
-            output.appendChild(div);
-
-            const interval = setInterval(() => {
-                if (index < text.length) {
-                    div.textContent += text[index];
-                    index++;
-                    output.scrollTop = output.scrollHeight;
-                } else {
-                    div.classList.remove('typing');
-                    clearInterval(interval);
-                    if (callback) callback();
-                }
-            }, 20);
-        }
-
-        document.body.addEventListener('click', () => {
-            cmdInput.focus();
-        });
-
         cmdInput.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
-                const val = this.value;
-                this.value = '';
-
-                if (isPasswordMode) {
-                    handlePassword(val);
-                } else {
-                    commandHistory.push(val);
-                    historyIndex = commandHistory.length;
-                    print(`guest@mainframe:~$ ${val}`, "hidden");
-                    processCommand(val.trim());
-                }
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                if (historyIndex > 0) {
-                    historyIndex--;
-                    this.value = commandHistory[historyIndex];
-                }
-            } else if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                if (historyIndex < commandHistory.length - 1) {
-                    historyIndex++;
-                    this.value = commandHistory[historyIndex];
-                } else {
-                    historyIndex = commandHistory.length;
-                    this.value = '';
-                }
+                const val = this.value; this.value = '';
+                if (isPasswordMode) handlePassword(val);
+                else if (isSelectionMode) handleSelection(val);
+                else processCommand(val.trim());
             }
         });
 
-        function processCommand(rawCmd) {
-            const args = rawCmd.toLowerCase().split(' ');
-            const cmd = args[0];
-
-            // Separator length based on screen width
-            const separatorLength = window.innerWidth <= 480 ? 30 : window.innerWidth <= 768 ? 45 : 60;
-            const separator = "═".repeat(separatorLength);
-
-            switch(cmd) {
-                case 'help':
-                    print(separator, "system");
-                    print("AVAILABLE COMMANDS:", "system");
-                    print("");
-                    print("  help       Display this help menu");
-                    print("  ls         List directory contents");
-                    print("  cat        Display file contents");
-                    print("  whoami     Display current user");
-                    print("  status     Show system status");
-                    print("  scan       Scan for vulnerabilities");
-                    print("  unlock     Execute access protocol");
-                    print("  clear      Clear terminal screen");
-                    print("");
-                    print(separator, "system");
-                    break;
-                
-                case 'whoami':
-                    print("candidate", "system");
-                    print("Status: PENDING VERIFICATION", "warning");
-                    print("Organization: GeeksforGeeks", "success");
-                    break;
-
-                case 'status':
-                    print("GeeksforGeeks Recruitment Status:", "system");
-                    print("  Applications: [████████████████] 98%", "success");
-                    print("  Interviews:   [███████████░░░░░] 65%", "success");
-                    print("  Selections:   [██████░░░░░░░░░░] 35%", "warning");
-                    print("  Your Status:  [░░░░░░░░░░░░░░░░] UNLOCK REQUIRED", "error");
-                    break;
-
-                case 'scan':
-                    print("Scanning GeeksforGeeks recruitment system...", "system");
-                    setTimeout(() => {
-                        print("[SCAN] Checking candidate eligibility... [OK]", "success");
-                        print("[SCAN] Analyzing skill requirements...... [MATCH]", "success");
-                        print("[SCAN] Verifying access credentials...... [LOCKED]", "warning");
-                        print("[SCAN] Found: recruitment_form.exe (ENCRYPTED)", "success");
-                        print("Access code required to proceed with application.", "system");
-                    }, 800);
-                    break;
-                
-                case 'ls':
-                    if (args[1] === '-a' || args[1] === '-la') {
-                        print("drwxr-xr-x  2 gfg   gfg   4096 sept 20 2025 initialization.", "system");
-                        print("drwxr-xr-x  8 gfg   gfg   4096 Nov 22 2025 club established..", "system");
-                        print("-rw-r--r--  1 candidate candidate  312 oct 24 2025 about_gfg.txt founding mebers");
-                        print("-rw-------  1 admin admin   42 Nov 8 2025 .credentials launch event", "warning");
-                        print("-rwxr-xr-x  1 admin admin 8192 Nov 23 2025 recruitment_form.exe released", "success");
-                    } else {
-                        print("about_gfg.txt  recruitment_form.exe");
-                        print("-a or -la to view all files", "system");
-                    }
-                    break;
-
-                case 'cat':
-                    if (args[1] === 'about_gfg.txt' || args[1] === 'readme.txt') {
-                        const boxWidth = window.innerWidth <= 480 ? 30 : window.innerWidth <= 768 ? 40 : 48;
-                        const topBorder = "╔" + "═".repeat(boxWidth) + "╗";
-                        const bottomBorder = "╚" + "═".repeat(boxWidth) + "╝";
-                        
-                        print(topBorder, "system");
-                        print("║   GeeksforGeeks Recruitment 2025" + " ".repeat(boxWidth - 36) + "║", "system");
-                        print(bottomBorder, "system");
-                        print("");
-                        print("Welcome, future Geek! 🚀", "success");
-                        print("");
-                        print("GeeksforGeeks is looking for talented");
-                        print("individuals to join our mission of making");
-                        print("learning accessible to all.");
-                        print("");
-                        print("To apply, execute recruitment_form.exe");
-                        print("");
-                        print("⚠ WARNING: Access code required.", "warning");
-                        print("⚠ Only serious candidates proceed.", "warning");
-                        print("");
-                        print("Hint: The code follows the format /--gfg20XX--/", "system");
-                    } else if (args[1] === '.credentials' || args[1] === '.env') {
-                        print("cat: .credentials: Permission denied", "error");
-                        print("HINT: Try 'ls -a' to see all files", "system");
-                    } else {
-                        print("Usage: cat [filename]", "warning");
-                    }
-                    break;
-
-                case 'unlock':
-                case './unlock':
-                case './unlock.exe':
-                case 'recruitment_form.exe':
-                case './recruitment_form.exe':
-                    isPasswordMode = true;
-                    promptText.textContent = "ACCESS CODE:";
-                    promptText.style.color = "#ffff00";
-                    cmdInput.classList.add("password-mode");
-                    const unlockSeparator = "═".repeat(window.innerWidth <= 480 ? 30 : window.innerWidth <= 768 ? 45 : 60);
-                    print(unlockSeparator, "system");
-                    print("[EXEC] Launching GeeksforGeeks recruitment form...", "system");
-                    print("[AUTH] Access code authentication required", "warning");
-                    print(unlockSeparator, "system");
-                    break;
-
-                case 'clear':
-                case 'cls':
-                    output.innerHTML = "";
-                    break;
-                
-                case '':
-                    break;
-
-                case 'hint':
-                    print("🔍 Looking for clues? Here's what we know:", "system");
-                    print("  • GeeksforGeeks was founded in 2009", "system");
-                    print("  • But this is a 2025 recruitment drive", "success");
-                    print("  • Format hint: /--gfg20XX--/", "warning");
-                    print("Try exploring with 'ls -a' command", "system");
-                    break;
-
-                default:
-                    print(`bash: ${cmd}: command not found`, "error");
-                    print("Type 'help' for available commands", "system");
+        function processCommand(cmd) {
+            print(`candidate@gfg-recruit:~$ ${cmd}`, "system");
+            const lowerCmd = cmd.toLowerCase();
+            if (lowerCmd === 'help') {
+                print("Available commands: help, ls, unlock, clear", "system");
+            } else if (lowerCmd === 'unlock') {
+                isPasswordMode = true;
+                promptText.textContent = "ACCESS CODE:";
+                promptText.style.color = "#ffff00";
+                cmdInput.type = "password";
+                print("[AUTH] Enter Access Code:", "warning");
+            } else if (lowerCmd === 'ls') {
+                 print("batch_2028_portal  batch_2029_portal  hint.txt");
+            } else if (lowerCmd === 'clear') {
+                output.innerHTML = "";
+            } else {
+                print(`Command not found: ${cmd}`, "error");
             }
         }
 
-        function handlePassword(inputPass) {
+        function handlePassword(pass) {
             isPasswordMode = false;
+            cmdInput.type = "text";
             promptText.textContent = "candidate@gfg-recruit:~$";
             promptText.style.color = "#ff00ff";
-            cmdInput.classList.remove("password-mode");
 
-            const dots = "•".repeat(inputPass.length);
-            print(`ACCESS CODE: ${dots}`, "hidden");
-            
-            const separatorLength = window.innerWidth <= 480 ? 30 : window.innerWidth <= 768 ? 45 : 60;
-            const separator = "═".repeat(separatorLength);
-
-            if (inputPass === PASSWORD) {
-                print("");
-                print(separator, "success");
-                print("  ✓ ACCESS GRANTED - WELCOME TO GFG!", "success");
-                print(separator, "success");
-                print("");
-                print("[AUTH] Access code verified ✓", "success");
-                print("[INIT] Loading recruitment application...", "system");
-                
-                setTimeout(() => {
-                    print("[CONNECT] Establishing secure connection to GFG servers...", "system");
-                }, 800);
-                
-                setTimeout(() => {
-                    print("[SUCCESS] Redirecting to application form...", "success");
-                    print("[INFO] Complete the form to join GeeksforGeeks!", "system");
-                }, 1500);
-                
-                setTimeout(() => {
-                    window.location.href = RECRUIT_LINK;
-                }, 2500);
+            if (pass === PASSWORD) {
+                print("ACCESS GRANTED.", "success");
+                initiateSelection();
             } else {
-                print("");
-                print(separator, "error");
-                print("  ✗ ACCESS DENIED - INVALID CODE", "error");
-                print(separator, "error");
-                print("");
-                print("[FAIL] Incorrect access code", "error");
-                print("[INFO] Application access restricted", "warning");
-                print("");
-                print("💡 HINT: The code format is /--gfg2025--/", "system");
-                print("💡 Try 'ls -a' to explore hidden files", "system");
+                print("ACCESS DENIED. Incorrect Code.", "error");
+                print("Hint: /--gfg20XX--/", "system");
+            }
+        }
+
+        function initiateSelection() {
+            isSelectionMode = true;
+            print("========================================", "system");
+            print("   SELECT YOUR RECRUITMENT TIMELINE", "success");
+            print("========================================", "system");
+            print("");
+            print("1. [ BATCH 2028 ] - The Architects", "system");
+            print("   Description: Focus on System Design & Core Logic");
+            print("");
+            print("2. [ BATCH 2029 ] - The Innovators", "system");
+            print("   Description: Focus on Algorithms & Security");
+            print("");
+            print("Type '1' or '2' to proceed...", "warning");
+            promptText.textContent = "SELECT-BATCH:~$";
+        }
+
+        function handleSelection(val) {
+            if (val === '1' || val === '2028') {
+                print(">> INITIALIZING BATCH 2028 PROTOCOL...", "success");
+                setTimeout(() => window.location.href = "phase2-28.html", 1000);
+            } else if (val === '2' || val === '2029') {
+                print(">> INITIALIZING BATCH 2029 PROTOCOL...", "success");
+                setTimeout(() => window.location.href = "phase2-29.html", 1000);
+            } else {
+                print("Invalid selection. Type '1' for 2028 or '2' for 2029.", "error");
             }
         }
     </script>
